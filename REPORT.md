@@ -113,6 +113,27 @@
 - OpenAI 실연동은 Firebase Blaze 요금제 전환 후 `OPENAI_API_KEY` secret 설정과 Functions 배포가 필요합니다.
 - 현재 배포본은 `VITE_AI_MODE=mock` 안전 모드로 동작합니다.
 
+# OpenAI GPT-4o Mini Integration Update
+
+## 완료한 작업
+
+- Firebase Functions의 OpenAI 기본 모델을 `gpt-4o-mini`로 변경했습니다.
+- 프로덕션 AI 모드를 `functions`로 전환할 수 있도록 `.env.production`을 업데이트했습니다.
+- 로컬 빌드와 Functions TypeScript 빌드를 통과했습니다.
+
+## 현재 차단 사항
+
+- `oneline-de54a` 프로젝트가 아직 Firebase Blaze 요금제가 아니라 Secret Manager를 사용할 수 없습니다.
+- 따라서 `OPENAI_API_KEY` Secret 등록과 Functions 배포가 아직 불가능합니다.
+- API 키를 클라이언트 코드에 직접 넣는 방식은 키가 노출되므로 적용하지 않습니다.
+
+## 다음 조치
+
+- Firebase Console에서 `oneline-de54a`를 Blaze 요금제로 전환합니다.
+- 새 OpenAI API 키를 발급하거나 기존 노출 키를 폐기 후 재발급합니다.
+- `OPENAI_API_KEY`를 Firebase Secret으로 등록합니다.
+- Functions와 Hosting을 함께 배포한 뒤 실제 AI 변환을 테스트합니다.
+
 # Product Design Specification v1.0 Update
 
 ## Screenshots

@@ -9,7 +9,7 @@ import type { GenerateJournalLessonInput, JournalLesson } from "./types.js";
 
 export const openAiApiKey = defineSecret("OPENAI_API_KEY");
 export const openAiModel = defineString("OPENAI_MODEL", {
-  default: "gpt-5-mini",
+  default: "gpt-4o-mini",
 });
 
 type OpenAIResponse = {
