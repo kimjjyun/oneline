@@ -1,9 +1,6 @@
 import { defineSecret, defineString } from "firebase-functions/params";
 
-import {
-  buildJournalLessonPrompt,
-  journalLessonJsonSchema,
-} from "./prompts.js";
+import { buildJournalLessonPrompt } from "./prompts.js";
 import { parseJournalLesson } from "./parser.js";
 import type { GenerateJournalLessonInput, JournalLesson } from "./types.js";
 
@@ -12,36 +9,28 @@ export const openAiModel = defineString("OPENAI_MODEL", {
   default: "gpt-4o-mini",
 });
 
-type OpenAIResponse = {
-  output_text?: string;
-  output?: Array<{
-    content?: Array<{
-      text?: string;
-      type?: string;
-    }>;
+type OpenAIChatResponse = {
+  choices?: Array<{
+    message?: {
+      content?: string | null;
+    };
   }>;
 };
 
-function extractOutputText(response: OpenAIResponse) {
-  if (typeof response.output_text === "string") {
-    return response.output_text;
+function extractOutputText(response: OpenAIChatResponse) {
+  const content = response.choices?.[0]?.message?.content;
+
+  if (!content) {
+    throw new Error("Empty OpenAI response.");
   }
 
-  for (const output of response.output ?? []) {
-    for (const content of output.content ?? []) {
-      if (typeof content.text === "string") {
-        return content.text;
-      }
-    }
-  }
-
-  throw new Error("Empty OpenAI response.");
+  return content;
 }
 
 export async function generateJournalLesson(
   input: GenerateJournalLessonInput,
 ): Promise<JournalLesson> {
-  const response = await fetch("https://api.openai.com/v1/responses", {
+  const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${openAiApiKey.value()}`,
@@ -49,23 +38,29 @@ export async function generateJournalLesson(
     },
     body: JSON.stringify({
       model: openAiModel.value(),
-      input: buildJournalLessonPrompt(input),
-      max_output_tokens: 1200,
-      text: {
-        format: {
-          type: "json_schema",
-          name: "journal_lesson",
-          schema: journalLessonJsonSchema,
-          strict: true,
+      messages: [
+        {
+          role: "system",
+          content:
+            "You return only valid JSON for a Korean learner's short English journal lesson.",
         },
+        {
+          role: "user",
+          content: buildJournalLessonPrompt(input),
+        },
+      ],
+      max_completion_tokens: 900,
+      response_format: {
+        type: "json_object",
       },
     }),
   });
 
   if (!response.ok) {
-    throw new Error(`OpenAI request failed: ${response.status}`);
+    const errorText = await response.text();
+    throw new Error(`OpenAI request failed: ${response.status} ${errorText}`);
   }
 
-  const data = (await response.json()) as OpenAIResponse;
+  const data = (await response.json()) as OpenAIChatResponse;
   return parseJournalLesson(extractOutputText(data));
 }

@@ -158,6 +158,14 @@
 - Firebase Hosting 배포 완료
 - `https://oneline-de54a.web.app` HTTP 200 확인
 
+## 연결 오류 수정
+
+- 실제 배포 환경의 `OPENAI_MODEL`이 `gpt-5-mini`로 남아 있어 `gpt-4o-mini`로 수정했습니다.
+- `gpt-4o-mini`가 거절하는 `max_tokens`, `temperature` 파라미터를 제거/교체했습니다.
+- Chat Completions JSON object 모드로 변경하고, 프롬프트에 앱이 요구하는 JSON 키를 명확히 적었습니다.
+- Firebase callable 직접 호출 테스트에서 HTTP 200 응답과 실제 영어 결과를 확인했습니다.
+- 직접 호출 기준 응답 시간은 약 3.6초였습니다.
+
 # Product Design Specification v1.0 Update
 
 ## Screenshots
@@ -225,7 +233,7 @@
 - Frontend는 `src/services/ai/summary.ts`만 호출합니다.
 - 실제 API 호출은 Firebase Callable Function `generateJournalLesson`에서만 수행하도록 설계했습니다.
 - API key는 코드나 Vite 환경변수에 넣지 않고 Firebase Secret Manager의 `OPENAI_API_KEY`로만 읽도록 구현했습니다.
-- 모델은 `OPENAI_MODEL` 값 하나로 변경할 수 있으며 기본값은 `gpt-5-mini`입니다.
+- 모델은 `OPENAI_MODEL` 값 하나로 변경할 수 있으며 현재 기본값은 `gpt-4o-mini`입니다.
 
 ## Prompt Structure
 
@@ -261,8 +269,7 @@
 
 ## Future Model Strategy
 
-- `gpt-5-mini`: 영어 변환, 설명, 표현, 어휘 생성
-- `gpt-5-nano`: 향후 카테고리 분류, 제목 생성, 간단한 유틸
+- `gpt-4o-mini`: 영어 변환, 설명, 표현, 어휘 생성
 - 새 모델로 교체할 때 UI 변경 없이 Functions 환경값만 교체합니다.
 
 ## Remaining Limitations
