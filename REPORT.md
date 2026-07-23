@@ -104,14 +104,14 @@
 ## 현재 상태
 
 - 빌드는 정상 통과했습니다.
-- Firebase 배포는 현재 보류 상태입니다.
-- Firebase CLI 로그인 계정 `kimjjyun8@gmail.com`에 새 프로젝트 접근 권한이 없어 Hosting 조회/배포가 막혔습니다.
+- Firebase Hosting 배포를 완료했습니다.
+- 새 배포 주소는 `https://oneline-de54a.web.app`입니다.
+- 배포 후 HTTP 200 응답을 확인했습니다.
 
 ## 다음 조치
 
-- Firebase Console에서 `oneline-de54a` 프로젝트에 `kimjjyun8@gmail.com`을 Owner 또는 Editor로 추가합니다.
-- 권한 추가 후 Hosting 배포를 다시 진행합니다.
 - OpenAI 실연동은 Firebase Blaze 요금제 전환 후 `OPENAI_API_KEY` secret 설정과 Functions 배포가 필요합니다.
+- 현재 배포본은 `VITE_AI_MODE=mock` 안전 모드로 동작합니다.
 
 # Product Design Specification v1.0 Update
 
