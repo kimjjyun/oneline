@@ -59,7 +59,7 @@ export function Write() {
       rememberCurrentQuestion(question.id);
       void navigate(`/result/${draft.id}`);
     } catch {
-      setErrorMessage("네트워크 연결을 확인해주세요.");
+      setErrorMessage("영어 문장을 다듬지 못했어요. 잠시 후 다시 시도해 주세요.");
     } finally {
       setIsGenerating(false);
     }

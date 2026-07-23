@@ -52,6 +52,10 @@ export const generateJournalLesson = onCall(
         throw error;
       }
 
+      console.error("generateJournalLesson failed", {
+        message: error instanceof Error ? error.message : "Unknown error",
+      });
+
       throw new HttpsError(
         "internal",
         "We could not prepare your English lesson. Please try again.",
