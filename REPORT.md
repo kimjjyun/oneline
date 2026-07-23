@@ -92,6 +92,27 @@
 - `npm run lint` 통과
 - `npm run build` 통과
 
+# Firebase Project Separation Update
+
+## 완료한 작업
+
+- 새 Firebase 프로젝트 ID를 `oneline-de54a`로 설정했습니다.
+- `.firebaserc` 기본 프로젝트와 Hosting target을 `oneline-de54a` 기준으로 변경했습니다.
+- 프로덕션 빌드용 공개 Firebase 웹 설정을 `.env.production`에 추가했습니다.
+- 기존 `wordday-fire` Hosting 주소와 프로젝트 설정에서 분리하는 방향으로 정리했습니다.
+
+## 현재 상태
+
+- 빌드는 정상 통과했습니다.
+- Firebase 배포는 현재 보류 상태입니다.
+- Firebase CLI 로그인 계정 `kimjjyun8@gmail.com`에 새 프로젝트 접근 권한이 없어 Hosting 조회/배포가 막혔습니다.
+
+## 다음 조치
+
+- Firebase Console에서 `oneline-de54a` 프로젝트에 `kimjjyun8@gmail.com`을 Owner 또는 Editor로 추가합니다.
+- 권한 추가 후 Hosting 배포를 다시 진행합니다.
+- OpenAI 실연동은 Firebase Blaze 요금제 전환 후 `OPENAI_API_KEY` secret 설정과 Functions 배포가 필요합니다.
+
 # Product Design Specification v1.0 Update
 
 ## Screenshots

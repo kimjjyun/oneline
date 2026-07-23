@@ -1,12 +1,12 @@
 {
   "projects": {
-    "default": "wordday-fire"
+    "default": "oneline-de54a"
   },
   "targets": {
-    "wordday-fire": {
+    "oneline-de54a": {
       "hosting": {
         "english-memory": [
-          "english-memory-journal"
+          "oneline-de54a"
         ]
       }
     }
