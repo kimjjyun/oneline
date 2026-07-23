@@ -50,6 +50,7 @@ export async function generateJournalLesson(
     body: JSON.stringify({
       model: openAiModel.value(),
       input: buildJournalLessonPrompt(input),
+      max_output_tokens: 650,
       text: {
         format: {
           type: "json_schema",

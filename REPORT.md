@@ -134,6 +134,30 @@
 - `OPENAI_API_KEY`를 Firebase Secret으로 등록합니다.
 - Functions와 Hosting을 함께 배포한 뒤 실제 AI 변환을 테스트합니다.
 
+# AI Latency And Feedback Polish
+
+## 완료한 작업
+
+- OpenAI 응답 길이를 줄이기 위해 `max_output_tokens`를 650으로 제한했습니다.
+- AI 프롬프트에 속도와 간결함을 우선하도록 명시했습니다.
+- 교정 설명이 더 친절하게 느껴지도록 “무엇을 왜 바꿨는지”를 한국어로 짧고 다정하게 설명하도록 조정했습니다.
+- Vocabulary 결과를 1-2개로 줄여 응답량을 줄였습니다.
+- 결과 화면의 설명 섹션명을 `What changed?`로 바꿔 수정 이유가 더 잘 보이게 했습니다.
+- 생성 중 버튼 문구를 `자연스럽게 다듬는 중`으로 바꿨습니다.
+
+## 성능 메모
+
+- 이번 개선은 OpenAI 출력 토큰 수를 줄여 평균 응답 시간을 낮추는 방향입니다.
+- 3-4초 응답을 안정적으로 보장하려면 다음 Sprint에서 결과 페이지 선진입 후 비동기 생성, 콜드스타트 완화, 응답 캐싱을 검토해야 합니다.
+
+## 검증
+
+- `npm run lint` 통과
+- `npm run build:all` 통과
+- Firebase Functions 업데이트 배포 완료
+- Firebase Hosting 배포 완료
+- `https://oneline-de54a.web.app` HTTP 200 확인
+
 # Product Design Specification v1.0 Update
 
 ## Screenshots

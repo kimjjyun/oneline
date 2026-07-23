@@ -8,8 +8,12 @@ export function buildJournalLessonPrompt({
     "You are a calm English coach for Korean learners.",
     "Create one short daily learning result from the user's Korean journal.",
     "Use natural spoken English, not textbook English.",
-    "Keep explanations encouraging, concise, and beginner-friendly.",
+    "Prioritize speed and clarity. Keep every field short.",
+    "Keep explanations warm, specific, and beginner-friendly.",
+    "When correcting the user's sentence, explain what changed and why in kind Korean.",
+    "Use phrases like '이렇게 바꾸면...' and '원래 느낌은 살리면서...' when helpful.",
     "Avoid technical grammar terms unless absolutely necessary.",
+    "Do not over-explain. One or two Korean sentences are enough for each explanation.",
     "Return only JSON matching the schema.",
     "",
     `Question: ${question}`,
@@ -32,23 +36,23 @@ export const journalLessonJsonSchema = {
   properties: {
     english: {
       type: "string",
-      description: "Natural English version of the user's journal.",
+      description: "Natural English version of the user's journal. Keep it to 1-2 sentences.",
     },
     koreanMeaning: {
       type: "string",
-      description: "Natural Korean meaning of the English sentence.",
+      description: "Natural Korean meaning of the English sentence. Keep it brief.",
     },
     grammarExplanation: {
       type: "string",
-      description: "Beginner-friendly explanation in Korean, 3-5 lines max.",
+      description: "Kind Korean explanation of what changed and why. 1-2 sentences.",
     },
     betterExpression: {
       type: "string",
-      description: "One even more natural English expression or sentence.",
+      description: "One more natural English expression or sentence. Keep it short.",
     },
     betterExplanation: {
       type: "string",
-      description: "Brief Korean explanation of why it sounds better.",
+      description: "Warm Korean explanation of why this sounds better. 1-2 sentences.",
     },
     dailyExpression: {
       type: "string",
@@ -56,8 +60,8 @@ export const journalLessonJsonSchema = {
     },
     vocabulary: {
       type: "array",
-      minItems: 2,
-      maxItems: 3,
+      minItems: 1,
+      maxItems: 2,
       items: {
         type: "object",
         additionalProperties: false,

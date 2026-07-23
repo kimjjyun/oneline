@@ -94,7 +94,7 @@ export function Write() {
 
       <div className="sticky bottom-6 mt-8">
         <Button className="w-full" disabled={!canContinue} onClick={handleContinue}>
-          {isGenerating ? "영어로 정리하는 중" : "Continue"}
+          {isGenerating ? "자연스럽게 다듬는 중" : "Continue"}
         </Button>
       </div>
     </div>

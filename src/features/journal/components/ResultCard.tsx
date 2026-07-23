@@ -33,7 +33,7 @@ export function ResultCard({
       <Divider />
       <details className="group space-y-4">
         <summary className="cursor-pointer list-none text-[13px] leading-[1.45] text-muted-foreground transition group-open:text-foreground">
-          Why this translation?
+          What changed?
         </summary>
         <p className={typography.body}>{grammarExplanation}</p>
       </details>
