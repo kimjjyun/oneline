@@ -1,0 +1,11 @@
+node_modules
+functions/node_modules
+functions/lib
+dist
+.firebase
+.env
+.env.local
+functions/.env
+.DS_Store
+*.tsbuildinfo
+*.zip

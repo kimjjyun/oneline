@@ -1,0 +1,14 @@
+[
+  {
+    "id": "school-001",
+    "category": "school",
+    "text": "오늘 배움 속에서 기억하고 싶은 순간은 무엇인가요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "school-002",
+    "category": "school",
+    "text": "오늘 교실이나 공부 중에 마음에 남은 장면은 무엇인가요?",
+    "timeHint": "any"
+  }
+]

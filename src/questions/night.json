@@ -1,0 +1,14 @@
+[
+  {
+    "id": "night-001",
+    "category": "night",
+    "text": "오늘 가장 오래 기억에 남을 장면은 무엇인가요?",
+    "timeHint": "night"
+  },
+  {
+    "id": "night-002",
+    "category": "night",
+    "text": "오늘 지나고 나서야 선명해진 순간은 무엇인가요?",
+    "timeHint": "night"
+  }
+]

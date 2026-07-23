@@ -1,0 +1,14 @@
+[
+  {
+    "id": "stress-001",
+    "category": "stress",
+    "text": "오늘 마음이 조금 무거웠던 순간은 언제였나요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "stress-002",
+    "category": "stress",
+    "text": "오늘 나를 지치게 한 일 속에 남은 생각은 무엇인가요?",
+    "timeHint": "any"
+  }
+]

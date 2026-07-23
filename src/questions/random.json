@@ -1,0 +1,14 @@
+[
+  {
+    "id": "random-001",
+    "category": "random",
+    "text": "지금 떠오르는 장면 하나를 천천히 적어볼까요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "random-002",
+    "category": "random",
+    "text": "오늘의 나를 한 장면으로 남긴다면 어떤 모습인가요?",
+    "timeHint": "any"
+  }
+]

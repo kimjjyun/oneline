@@ -1,0 +1,14 @@
+[
+  {
+    "id": "travel-001",
+    "category": "travel",
+    "text": "오늘 낯설어서 더 오래 남은 장면은 무엇인가요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "travel-002",
+    "category": "travel",
+    "text": "오늘 지나간 장소 중 다시 떠오르는 곳은 어디인가요?",
+    "timeHint": "any"
+  }
+]

@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/journal/{journalId} {
+      allow read: if ownsUser(uid);
+      allow create: if ownsUser(uid)
+        && request.resource.data.keys().hasOnly([
+          'date',
+          'questionId',
+          'createdAt',
+          'createdAtServer',
+          'updatedAt',
+          'updatedAtServer',
+          'question',
+          'korean',
+          'english',
+          'koreanMeaning',
+          'grammarExplanation',
+          'betterExpression',
+          'betterExplanation',
+          'dailyExpression',
+          'vocabulary',
+          'favorite',
+          'tags',
+          'mood'
+        ])
+        && request.resource.data.date is string
+        && request.resource.data.questionId is string
+        && request.resource.data.question is string
+        && request.resource.data.korean is string
+        && request.resource.data.english is string
+        && request.resource.data.koreanMeaning is string
+        && request.resource.data.grammarExplanation is string
+        && request.resource.data.betterExpression is string
+        && request.resource.data.betterExplanation is string
+        && request.resource.data.dailyExpression is string
+        && request.resource.data.vocabulary is list
+        && request.resource.data.favorite is bool
+        && request.resource.data.tags is list
+        && request.resource.data.mood == null;
+      allow update, delete: if false;
+    }
+  }
+}

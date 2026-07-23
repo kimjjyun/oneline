@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "wordday-fire"
+  },
+  "targets": {
+    "wordday-fire": {
+      "hosting": {
+        "english-memory": [
+          "english-memory-journal"
+        ]
+      }
+    }
+  }
+}

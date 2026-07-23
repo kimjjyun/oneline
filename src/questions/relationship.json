@@ -1,0 +1,14 @@
+[
+  {
+    "id": "relationship-001",
+    "category": "relationship",
+    "text": "오늘 사람 사이에서 마음에 남은 순간은 무엇인가요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "relationship-002",
+    "category": "relationship",
+    "text": "오늘 누군가와 나눈 말 중 다시 생각나는 것은 무엇인가요?",
+    "timeHint": "any"
+  }
+]

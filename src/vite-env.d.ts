@@ -1,0 +1,6 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_FIREBASE_FUNCTIONS_REGION?: string;
+  readonly VITE_AI_MODE?: "mock" | "functions";
+}

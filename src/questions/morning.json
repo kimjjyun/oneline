@@ -1,0 +1,14 @@
+[
+  {
+    "id": "morning-001",
+    "category": "morning",
+    "text": "오늘 하루가 끝났을 때 기억하고 싶은 장면은 무엇인가요?",
+    "timeHint": "morning"
+  },
+  {
+    "id": "morning-002",
+    "category": "morning",
+    "text": "오늘 가장 조용히 지켜보고 싶은 마음은 무엇인가요?",
+    "timeHint": "morning"
+  }
+]

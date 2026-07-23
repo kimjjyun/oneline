@@ -1,0 +1,14 @@
+[
+  {
+    "id": "gratitude-001",
+    "category": "gratitude",
+    "text": "오늘 작지만 고마웠던 일은 무엇인가요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "gratitude-002",
+    "category": "gratitude",
+    "text": "누군가의 어떤 말이나 행동이 마음에 남았나요?",
+    "timeHint": "any"
+  }
+]

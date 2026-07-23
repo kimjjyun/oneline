@@ -1,0 +1,14 @@
+[
+  {
+    "id": "work-001",
+    "category": "work",
+    "text": "오늘 일하면서 가장 선명했던 순간은 무엇인가요?",
+    "timeHint": "any"
+  },
+  {
+    "id": "work-002",
+    "category": "work",
+    "text": "오늘 내가 조용히 해낸 일은 무엇인가요?",
+    "timeHint": "any"
+  }
+]
